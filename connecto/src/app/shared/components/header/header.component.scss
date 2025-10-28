@@ -1,0 +1,132 @@
+.header {
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+
+.header-left {
+  flex: 1;
+  
+  .logo {
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1877f2;
+      margin: 0;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.header-middle {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #65676b;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    position: relative;
+    
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    span {
+      font-size: 15px;
+    }
+    
+    &:hover {
+      background-color: #f0f2f5;
+    }
+    
+    &.active {
+      color: #1877f2;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -16px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: #1877f2;
+      }
+    }
+  }
+}
+
+.header-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    
+    &:hover {
+      background-color: #f0f2f5;
+    }
+    
+    .profile-pic {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e4e6eb;
+    }
+    
+    .user-name {
+      font-weight: 600;
+      color: #050505;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header-middle {
+    flex: auto;
+    
+    .nav-link span {
+      display: none;
+    }
+  }
+  
+  .header-right .user-profile .user-name {
+    display: none;
+  }
+}

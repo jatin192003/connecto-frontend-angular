@@ -1,0 +1,21 @@
+.home-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px;
+  
+  .feed {
+    .feed-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #050505;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+    
+    .posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}

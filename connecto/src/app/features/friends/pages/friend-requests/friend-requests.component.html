@@ -1,0 +1,42 @@
+<div class="friend-requests-container">
+  <h2 class="page-title">Friend requests</h2>
+  <p class="page-description">Manage your pending friend requests</p>
+
+  <div class="requests-list" *ngIf="(friendRequests$ | async) as requests">
+    <div class="empty-state" *ngIf="requests.length === 0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <h3>No pending friend requests</h3>
+      <p>When someone sends you a friend request, it will appear here</p>
+    </div>
+
+    <div class="request-card" *ngFor="let request of requests">
+      <div class="request-image">
+        <img [src]="request.senderProfilePicture" [alt]="request.senderName">
+      </div>
+      <div class="request-info">
+        <h3 class="sender-name">{{ request.senderName }}</h3>
+        <p class="request-time">{{ getTimeAgo(request.timestamp) }}</p>
+      </div>
+      <div class="request-actions">
+        <button class="btn btn-confirm" (click)="acceptRequest(request)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Confirm
+        </button>
+        <button class="btn btn-delete" (click)="rejectRequest(request.id)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

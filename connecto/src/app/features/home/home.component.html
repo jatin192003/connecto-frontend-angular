@@ -1,0 +1,11 @@
+<div class="home-container">
+  <div class="feed">
+    <h2 class="feed-title">News Feed</h2>
+    <div class="posts-list">
+      <app-post-card 
+        *ngFor="let post of posts$ | async" 
+        [post]="post">
+      </app-post-card>
+    </div>
+  </div>
+</div>
